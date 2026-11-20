@@ -52,21 +52,26 @@ public class TimeToBurnBT {
         while(!queue.isEmpty()) {
             while (!queue.isEmpty()) {
                 TreeNode temp = queue.poll();
-                queue.poll();
                 if (temp.left != null && !visitedNodes.containsKey(temp.left)) {
                     queue.add(temp.left);
                     visitedNodes.put(temp.left, true);
+                    fl = 1;
                 }
 
-            if (temp.right != null && !visitedNodes.containsKey(temp.right)) {
-                queue.add(temp.right);
-                visitedNodes.put(temp.right, true);
+                if (temp.right != null && !visitedNodes.containsKey(temp.right)) {
+                    queue.add(temp.right);
+                    visitedNodes.put(temp.right, true);
+                    fl = 1;
+                }
+                if (parentsMap.get(temp) != null && !visitedNodes.containsKey(parentsMap.get(temp))) {
+                    queue.add(parentsMap.get(temp));
+                    visitedNodes.put(parentsMap.get(temp), true);
+                    fl = 1;
+                }
+                if (fl == 1)
+                    maxi++;
+                fl=0;
             }
-            if (parentsMap.get(temp) != null && !visitedNodes.containsKey(parentsMap.get(temp))) {
-                queue.add(parentsMap.get(temp));
-                visitedNodes.put(parentsMap.get(temp), true);
-            }
-        }
         }
         return maxi;
     }
