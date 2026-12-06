@@ -20,6 +20,7 @@ public class VerticalOrderTraversal
 {
     public static void verticalOrderTraversal(TreeNode root)
     {
+        // row ------------column---------Elements
         TreeMap<Integer,TreeMap<Integer, PriorityQueue<Integer>>> map = new TreeMap<>();
 
         TreeNode node = root;
