@@ -12,13 +12,14 @@ public class DepthofBT
 
         return 1+Math.max(lh,rh);
     }
+    static int maxi=0;
 
-    public static int diameterofBT(TreeNode root,int maxi)
+    public static int diameterofBT(TreeNode root)
     {
         if(root==null)
             return 0;
-        int lh = maxDepth(root.left);
-        int rh =maxDepth(root.right);
+        int lh = diameterofBT(root.left);
+        int rh =diameterofBT(root.right);
         maxi = Math.max(maxi,lh+rh);
         return 1+Math.max(lh,rh);
     }
