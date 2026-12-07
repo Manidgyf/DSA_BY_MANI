@@ -25,21 +25,18 @@ public class InsertNodeIntoBST
         TreeNode current = root;
         while(true)
         {
-            if(current.val < val)
-            {
-                if(current.right==null) {
+            if(current.val < val) {
+                if (current.right == null) {
                     current.right = new TreeNode(val);
                     break;
-                }
-                else
+                } else
                     current = current.right;
-
-                if (current.left == null)
-                {
+            }
+            else {
+                if (current.left == null) {
                     current.left = new TreeNode(val);
                     break;
-                }
-                else
+                } else
                     current = current.left;
             }
         }
