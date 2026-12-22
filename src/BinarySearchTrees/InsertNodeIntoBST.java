@@ -53,8 +53,8 @@ public class InsertNodeIntoBST
         root.right.left = new TreeNode(6);
         root.right.right = new TreeNode(7);
 
-        //loopInsert(root, 9);
-        insertIntoBST(root, 9);
+        loopInsert(root, 9);
+        //insertIntoBST(root, 9);
 
         LevelOrderTraversal.printLevelOrder(root);
 
